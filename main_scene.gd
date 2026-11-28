@@ -4,7 +4,7 @@ static var lives: int = 3
 static var won: bool = false 
 # Awake
 func _init() -> void:
-	print_debug("Game Started")
+	#print_debug("Game Started")
 	score = 0
 	pass
 
@@ -18,7 +18,7 @@ func _process(_delta: float) -> void:
 	var enemies = get_tree().get_nodes_in_group("Enemies").size()
 	if enemies <= 0 and won == false:
 		won = true
-		print("You Won!")
+		#print("You Won!")
 		get_tree().paused = true
 	
 	pass

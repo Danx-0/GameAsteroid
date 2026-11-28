@@ -5,6 +5,8 @@ enum Size
 }
 
 @export var size : Size = Size.Big
+var dying := false # evita que se divida dos veces si le pegan 2 balas en el mismo frame
+
 # Called when the node enters the scene tree for the first time.
 func _valid_size() -> void:
 	var new_scalee = 0
@@ -32,12 +34,21 @@ func _physics_process(_delta : float) -> void:
 			
 func on_dmg_tkn() -> void:
 	#GameManager.score += 10 #suma los puntos
+	if dying: return
+	dying = true
+	
 	if size == Size.Small:
-		queue_free() #destruye el objeto
+		destroy() #destruye el objeto (y puede soltar power-up)
 		return
 	
+	_split.call_deferred() # se hace después de la física para evitar el error de "flushing queries"
+	pass
+
+func _split() -> void:
 	var newAteroid1 = duplicate() as NormalAsteroid
 	var newAteroid2 = duplicate() as NormalAsteroid
+	newAteroid1.dying = false
+	newAteroid2.dying = false
 	get_parent().add_child(newAteroid1)
 	get_parent().add_child(newAteroid2)
 	
@@ -61,4 +72,3 @@ func on_dmg_tkn() -> void:
 	
 	queue_free()
 	pass
-	

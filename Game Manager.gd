@@ -2,12 +2,12 @@ class_name GameManager  extends Node2D
 
 ##signal _continuos_actions ###
 
-static var me : Node2D
+static var me : GameManager
 static var score : int = 0
-static var continuos_actions: Signal
+signal continuos_actions
 
 func _init() -> void:
-	print_debug("Game Started")
+	#print_debug("Game Started")
 	me = self
 	score =0
 	#continuos_actions = _continuos_actions 

@@ -1,26 +1,33 @@
-@abstract class_name APowerUp extends RigidBody2D 
-@export_range(100,1000,10) var speed:float = 250
-##signal _on_grab
-var on_grab : Signal
+@abstract class_name APowerUp extends Area2D 
+@export var margin : float = 50 # para que no aparezca pegado al borde
+signal on_grab(ship : Ship)
+var grabbed : bool = false # para que no se active 2 veces con el mismo choque
 
 func _init() -> void:
 	##on_grab = _on_grab
 	body_entered.connect(handle_grab)
-	
-	linear_velocity = Vector2.UP.rotated(randf() * 2 * PI) * speed
-	angular_velocity = randf_range(-1,1) * PI / 2
-	
 	init()
 	pass 
 
+func _ready() -> void:
+	# aparece en una posición aleatoria de la arena y se queda quieto
+	var arena := get_viewport_rect().size
+	global_position = Vector2(
+		randf_range(margin, arena.x - margin),
+		randf_range(margin, arena.y - margin)
+	)
+	pass
+
 @abstract func init() -> void
 
-func handle_grab(other : CollisionObject2D) -> void :
+func handle_grab(other : Node2D) -> void :
 	if !(other is Ship) : return
-	print_debug("AAAAA")
+	if grabbed : return
+	grabbed = true
+	#print_debug("AAAAA")
 	activate()
 	on_grab.emit(other as Ship)
-	GameManager.me.remove_child(self)
+	GameManager.me.remove_child.call_deferred(self) # deferred porque estamos dentro de una colisión
 	pass
 
 @abstract func activate() -> void

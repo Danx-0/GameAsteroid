@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" uid="uid://l8j06iap6tc2" path="res://Game Manager.gd" id="1_ec7p0"]
 [ext_resource type="PackedScene" uid="uid://b5655r4gpcoj1" path="res://Nave.tscn" id="2_7qccc"]
-[ext_resource type="Script" uid="uid://do4d7cdoy6crx" path="res://hard_asteroid.gd" id="4_ec7p0"]
 [ext_resource type="PackedScene" uid="uid://cq8i3i0shgvjj" path="res://Asteroid.tscn" id="4_yui23"]
+[ext_resource type="Script" uid="uid://drwpg8xgy371o" path="res://ateroid_spawner.gd" id="5_ec7p0"]
 [ext_resource type="Script" uid="uid://c3ldpypptwr6l" path="res://UpdateUI.gd" id="5_yui23"]
-[ext_resource type="PackedScene" uid="uid://cfqxojduxxb8h" path="res://Power_Up/Power_Up.tscn" id="6_ec7p0"]
+[ext_resource type="PackedScene" uid="uid://f7ej7m35id8q" path="res://Hard_Asteroid.tscn" id="6_g5itn"]
 
 [node name="Main" type="Node2D" unique_id=1761369529]
 script = ExtResource("1_ec7p0")
@@ -16,11 +16,6 @@ position = Vector2(602, 525.00006)
 [node name="Asteroid" parent="." unique_id=1443438254 instance=ExtResource("4_yui23")]
 position = Vector2(888, 137)
 mass = 1000.0
-
-[node name="Asteroid2" parent="." unique_id=582548673 instance=ExtResource("4_yui23")]
-position = Vector2(372, 199)
-mass = 1000.0
-script = ExtResource("4_ec7p0")
 
 [node name="Asteroid3" parent="." unique_id=1507153879 instance=ExtResource("4_yui23")]
 position = Vector2(889, 258)
@@ -64,8 +59,9 @@ offset_bottom = 418.0
 theme_override_font_sizes/font_size = 60
 text = "Game Over! :b"
 
-[node name="PowerUp" parent="." unique_id=753028873 instance=ExtResource("6_ec7p0")]
-position = Vector2(423, 398)
+[node name="AsteroidSpawner" type="Node2D" parent="." unique_id=1803751180]
+script = ExtResource("5_ec7p0")
+asteroid_scenes = Array[PackedScene]([ExtResource("4_yui23"), ExtResource("6_g5itn")])
 
-[node name="PowerUp2" parent="." unique_id=1975916581 instance=ExtResource("6_ec7p0")]
-position = Vector2(642, 357)
+[node name="hardAsteroid" parent="." unique_id=1555344127 instance=ExtResource("6_g5itn")]
+position = Vector2(338, 142)

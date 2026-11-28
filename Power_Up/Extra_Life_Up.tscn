@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://v157c4usdkcx"]
+
+[ext_resource type="Script" uid="uid://5f7kcn35dlox" path="res://Power_Up/extra_life_up.gd" id="1_o111j"]
+[ext_resource type="Texture2D" uid="uid://dqvvj7sie6oxg" path="res://icon.svg" id="2_o111j"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cjdqc"]
+radius = 17.0
+
+[node name="PowerUp" type="Area2D" unique_id=1992888993]
+script = ExtResource("1_o111j")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=480966807]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_o111j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=75959316]
+shape = SubResource("CircleShape2D_cjdqc")

@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://cq8i3i0shgvjj"]
 
 [ext_resource type="Script" uid="uid://ba8bguht4tnk5" path="res://asteroid.gd" id="1_l7pm1"]
+[ext_resource type="PackedScene" uid="uid://cfqxojduxxb8h" path="res://Power_Up/Power_Up.tscn" id="2_3jv40"]
 [ext_resource type="Texture2D" uid="uid://l2veiqyx36uq" path="res://download.png" id="2_n00aa"]
+[ext_resource type="PackedScene" uid="uid://v157c4usdkcx" path="res://Power_Up/Extra_Life_Up.tscn" id="3_fy88d"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0eft3"]
 radius = 51.0
@@ -14,6 +16,7 @@ gravity_scale = 0.0
 contact_monitor = true
 max_contacts_reported = 1
 script = ExtResource("1_l7pm1")
+power_ups = Array[PackedScene]([ExtResource("2_3jv40"), ExtResource("3_fy88d")])
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1019079956]
 position = Vector2(-0.9999995, -2.9999995)

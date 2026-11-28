@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://f7ej7m35id8q"]
+
+[ext_resource type="Script" uid="uid://do4d7cdoy6crx" path="res://hard_asteroid.gd" id="1_dltmv"]
+[ext_resource type="PackedScene" uid="uid://cfqxojduxxb8h" path="res://Power_Up/Power_Up.tscn" id="2_8qo6g"]
+[ext_resource type="PackedScene" uid="uid://v157c4usdkcx" path="res://Power_Up/Extra_Life_Up.tscn" id="3_1hlgk"]
+[ext_resource type="Texture2D" uid="uid://b3jyxa16culrw" path="res://hBE73AF90.png" id="4_dltmv"]
+
+[node name="hardAsteroid" type="RigidBody2D" unique_id=1443438254]
+collision_layer = 4
+collision_mask = 3
+mass = 500.0
+gravity_scale = 0.0
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_dltmv")
+power_ups = Array[PackedScene]([ExtResource("2_8qo6g"), ExtResource("3_1hlgk")])
+drop_chance = 1.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1019079956]
+position = Vector2(-0.9999995, -2.9999995)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("4_dltmv")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1727424515]
+position = Vector2(-0.9999962, 2.000002)
+scale = Vector2(0.6193228, 0.6015515)
+polygon = PackedVector2Array(-19, -31, 25, -54, 28, -84, 34, -54, 80, -29, 59, 13, 90, 31, 97, 90, -37, 90, -24, 33, 0, 15)

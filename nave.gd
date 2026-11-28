@@ -12,6 +12,7 @@ class_name Ship extends RigidBody2D
 
 var initPos = Vector2.ZERO
 var iFrames = 0
+var max_hit_points = 3 # máximo de vidas que puede tener la nave
 # start
 func _ready() -> void:
 	initPos = global_position
@@ -39,34 +40,55 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 	var t := state.transform
 	t.origin.x = wrapf(t.origin.x, 0, screen_size.x)	# wrapf=si se sale por un lado, aparece por el contrario
 	t.origin.y = wrapf(t.origin.y, 0, screen_size.y)
+	var mouse_dir := get_global_mouse_position() - t.origin
+	t = Transform2D(mouse_dir.angle() + PI / 2, t.origin)
 	#Le regresa la nueva posición a la física
 	state.transform = t
-
+	state.angular_velocity = 0
 
 func _take_dmg() -> void:
+	if hitPoints <= 0 : return
 	if iFrames > 0 : return #para que el codigo funcione bien, en ves de que me quite dos vidas con un solo choque, me quitara 1 por un choque 
 	#antes me quitaba dos vidas por choque sin if de arriba :b
 	hitPoints-=1
 	Game_Manager.lives =hitPoints
+
+	#si ya no hay vidas, valio la nave
+	if hitPoints <= 0:
+		#print_debug("Ship Destroyed")
+		#print("GAME OVER!:b")
+		get_tree().paused = true 
+		queue_free()
+		return
+
 	teleport(initPos)
 	linear_velocity = Vector2.ZERO
 	iFrames = 10
+	pass
 	
 
 	#si ya no hay vidas, se destruye la nave
 	if hitPoints <= 0:
 		queue_free()
-		print_debug("Ship Destroyed")
-		print("GAME OVER!:b")
+		#print_debug("Ship Destroyed")
+		#print("GAME OVER!:b")
 		get_tree().paused = true 
 
+	pass
+
+# suma vidas sin pasarse del máximo
+func heal(amount : int) -> void:
+	hitPoints = min(hitPoints + amount, max_hit_points)
+	Game_Manager.lives = hitPoints # actualiza la UI
 	pass
 	
 func _shoot() -> void:
 	var bulletobjt = (bullet.instantiate()) 
 	get_parent().add_child(bulletobjt)
 	bulletobjt.global_position = pivot.global_position
-	bulletobjt.linear_velocity = Vector2.UP * 1000
+	var dir := (get_global_mouse_position() - pivot.global_position).normalized()
+	bulletobjt.rotation = dir.angle() + PI / 2
+	bulletobjt.linear_velocity = dir * 1000
 	pass
 	
 func teleport(pos : Vector2) -> void:
