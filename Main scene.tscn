@@ -14,10 +14,12 @@ script = ExtResource("1_ec7p0")
 position = Vector2(602, 525.00006)
 
 [node name="Asteroid" parent="." unique_id=1443438254 instance=ExtResource("4_yui23")]
+visible = false
 position = Vector2(888, 137)
 mass = 1000.0
 
 [node name="Asteroid3" parent="." unique_id=1507153879 instance=ExtResource("4_yui23")]
+visible = false
 position = Vector2(889, 258)
 mass = 1000.0
 
@@ -64,4 +66,5 @@ script = ExtResource("5_ec7p0")
 asteroid_scenes = Array[PackedScene]([ExtResource("4_yui23"), ExtResource("6_g5itn")])
 
 [node name="hardAsteroid" parent="." unique_id=1555344127 instance=ExtResource("6_g5itn")]
+visible = false
 position = Vector2(338, 142)

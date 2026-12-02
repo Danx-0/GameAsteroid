@@ -4,9 +4,19 @@
 @export_range(0,5) var life_time : float = 1.5
 @export_range(500, 1000, 10) var speed : float = 650
 
+var _audio_player : AudioStreamPlayer2D
+
 func _init() -> void:
 	body_entered.connect(handle_asteroid_damage)
+	
 	pass
+
+#func _ready() -> void:
+#	for child in get_children() :
+#		if child is AudioStreamPlayer2D:
+#			_audio_player.play(1)
+#pass
+
 
 @abstract func on_physics_process(delta:float) -> void
 func _physics_process(delta: float) -> void:
